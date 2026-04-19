@@ -2,61 +2,77 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Dashboard Deserción SENATI</title>
+<title>Dashboard SENATI PRO</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <style>
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef2f7;
     margin: 0;
-    padding: 20px;
 }
+
 .container {
-    max-width: 1200px;
+    max-width: 1300px;
     margin: auto;
-}
-.header {
-    background: #0b3c5d;
-    color: white;
     padding: 20px;
-    border-radius: 10px;
 }
-.header h1 {
-    margin: 0;
+
+.header {
+    background: linear-gradient(90deg,#0b3c5d,#1d6fa5);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
+
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     margin-top: 20px;
 }
+
 .card {
     background: white;
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
 }
+
+.card:hover { transform: translateY(-5px); }
+
 .kpi {
-    font-size: 40px;
-    color: red;
+    font-size: 50px;
+    color: #e53935;
+    font-weight: bold;
 }
+
 .table {
     width: 100%;
     border-collapse: collapse;
 }
-.table th, .table td {
+
+.table td,.table th {
     padding: 10px;
     text-align: center;
 }
-.red { color: red; font-weight: bold; }
-.yellow { color: orange; font-weight: bold; }
-.green { color: green; font-weight: bold; }
+
+.red {color:#e53935;font-weight:bold;}
+.yellow {color:#fbc02d;font-weight:bold;}
+.green {color:#43a047;font-weight:bold;}
+
 .footer {
-    margin-top: 20px;
-    background: #0b3c5d;
-    color: white;
-    padding: 15px;
-    text-align: center;
-    border-radius: 10px;
+    margin-top:20px;
+    background:#0b3c5d;
+    color:white;
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
 }
 </style>
 </head>
@@ -64,62 +80,305 @@ body {
 <body>
 <div class="container">
 
-    <!-- HEADER -->
-    <div class="header">
-        <h1>📊 Dashboard – Deserción Estudiantil SENATI</h1>
-        <p>De datos a decisiones predictivas</p>
+<!-- HEADER -->
+<div class="header">
+
+    <!-- IZQUIERDA -->
+    <div>
+        <h1 style="margin:0;">🎓 SENATI | Predicción de Deserción</h1>
+        <p style="margin:5px 0 0 0; font-size:14px;">
+        Modelo de Machine Learning para detección temprana
+        </p>
     </div>
 
-    <!-- PROBLEMA -->
-    <div class="grid">
-        <div class="card">
-            <h3>🔴 Deserción Actual</h3>
-            <p class="kpi">28.2%</p>
-            <p>Tendencia: 🔺 En aumento</p>
-        </div>
-
-        <!-- CAUSAS -->
-        <div class="card">
-            <h3>🟠 Principales Causas</h3>
-            <table class="table">
-                <tr><th>Factor</th><th>Impacto</th></tr>
-                <tr><td>Baja asistencia</td><td class="red">Alto</td></tr>
-                <tr><td>Bajo rendimiento</td><td class="yellow">Medio-Alto</td></tr>
-                <tr><td>Retraso en pagos</td><td class="yellow">Medio</td></tr>
-                <tr><td>Baja participación</td><td class="green">Bajo</td></tr>
-            </table>
+    <!-- CENTRO (INSIGHT) -->
+    <div style="text-align:center;">
+        <div style="font-size:14px;"> </div>
+        <div style="font-weight:bold;">
         </div>
     </div>
 
-    <!-- MODELO -->
-    <div class="grid">
-        <div class="card">
-            <h3>🟢 Modelo Predictivo (Semáforo)</h3>
-            <table class="table">
-                <tr><th>Nivel</th><th>%</th><th>Acción</th></tr>
-                <tr><td class="red">Alto</td><td>15%</td><td>Intervención inmediata</td></tr>
-                <tr><td class="yellow">Medio</td><td>35%</td><td>Seguimiento</td></tr>
-                <tr><td class="green">Bajo</td><td>50%</td><td>Monitoreo</td></tr>
-            </table>
-        </div>
-
-        <!-- IMPACTO -->
-        <div class="card">
-            <h3>🔵 Impacto</h3>
-            <table class="table">
-                <tr><th>Sin modelo</th><th>Con modelo</th></tr>
-                <tr><td>Reacción tardía</td><td>Prevención temprana</td></tr>
-                <tr><td>Alta deserción</td><td>Reducción esperada</td></tr>
-                <tr><td>Decisiones intuitivas</td><td>Basadas en datos</td></tr>
-            </table>
-        </div>
-    </div>
-
-    <!-- FOOTER -->
-    <div class="footer">
-        💡 Recomendación: Implementar modelo predictivo para anticipar la deserción
+    <!-- DERECHA (KPI RÁPIDO) -->
+    <div style="text-align:right;">
+        <div style="font-size:14px;">Deserción actual</div>
     </div>
 
 </div>
+
+<!-- FILTRO -->
+<div style="margin-top:15px;">
+    <label><b>Filtrar por año:</b></label>
+    <select id="filtroAnio" style="padding:8px; border-radius:8px;">
+        <option value="all">Todos</option>
+        <option value="2022">2022</option>
+        <option value="2023">2023</option>
+    </select>
+</div>
+
+<!-- KPI + TENDENCIA -->
+<div class="grid">
+
+<div class="card">
+<h3>🔴 Deserción Actual</h3>
+
+<div style="display:flex; justify-content:space-between;">
+    <div>
+        <div class="kpi">0%</div>
+        <div style="color:#e53935; font-weight:bold;">
+            ⬆ +2.1% vs ciclo anterior
+        </div>
+    </div>
+    <div>
+        <b>Meta:</b><br>20%
+    </div>
+</div>
+
+<div style="margin-top:10px;">
+⚠️ La deserción supera la meta institucional
+</div>
+
+</div>
+
+<div class="card">
+<h3>📈 Tendencia</h3>
+<canvas id="lineChart"></canvas>
+</div>
+
+</div>
+
+<!-- CAUSAS + MODELO -->
+<div class="grid">
+
+<div class="card">
+<h3>🟠 Causas</h3>
+<canvas id="barChart"></canvas>
+</div>
+
+<div class="card" style="padding:20px;">
+
+<h3 style="margin-bottom:15px;">🟢 Modelo Predictivo</h3>
+
+<div style="display:flex; gap:20px; align-items:center;">
+
+    <!-- DONUT MÁS GRANDE -->
+    <div style="width:50%;">
+        <canvas id="donutChart" style="max-height:220px;"></canvas>
+    </div>
+
+    <!-- TABLA MÁS LEGIBLE -->
+    <div style="width:50%;">
+        <table class="table" style="font-size:14px;">
+            <tr>
+                <th>ID</th>
+                <th>Riesgo</th>
+            </tr>
+            <tr>
+                <td>SEN18932</td>
+                <td class="yellow">ALTO</td>
+            </tr>
+            <tr>
+                <td>SEN24567</td>
+                <td class="red">MEDIO</td>
+            </tr>
+            
+            <tr>
+                <td>SEN31789</td>
+                <td class="green">BAJO</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<!-- MENSAJE CLAVE -->
+<div style="margin-top:15px; font-size:14px; text-align:center; font-weight:bold;">
+📊 Clasificación automática de riesgo estudiantil
+</div>
+
+</div>
+
+</div>
+
+<!-- IMPACTO + BENEFICIOS PRO -->
+<div class="grid">
+
+<div class="card">
+<h3>🔵 Impacto del Proyecto</h3>
+
+<div style="display:flex; gap:15px;">
+
+<div style="flex:1; background:#fdecea; padding:15px; border-radius:10px;">
+<h4 style="color:#c62828;">❌ Sin modelo</h4>
+
+<p>Deserción</p>
+<div style="height:10px; background:#ddd; border-radius:10px;">
+<div style="width:28%; height:10px; background:#e53935; border-radius:10px;"></div>
+</div>
+<p><b>28.2%</b></p>
+
+<p>⏱ Atención tardía</p>
+<p>❌ Sin priorización</p>
+</div>
+
+<div style="flex:1; background:#e8f5e9; padding:15px; border-radius:10px;">
+<h4 style="color:#2e7d32;">✅ Con modelo</h4>
+
+<p>Deserción estimada</p>
+<div style="height:10px; background:#ddd; border-radius:10px;">
+<div style="width:20%; height:10px; background:#43a047; border-radius:10px;"></div>
+</div>
+<p><b>20% (meta)</b></p>
+
+<p>⚡ Intervención temprana</p>
+<p>✔ Priorización automática</p>
+</div>
+
+</div>
+
+<div style="margin-top:15px; text-align:center; font-weight:bold;">
+🚀 Reducción proyectada de hasta 8% en deserción
+</div>
+
+</div>
+
+<div class="card">
+<h3>🟣 Beneficios Clave</h3>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+
+<div style="background:#f3e5f5; padding:15px; border-radius:10px;">
+💰 <b>Ahorro económico</b><br>
+Reducción de pérdidas<br><b>↑ 15%</b>
+</div>
+
+<div style="background:#e3f2fd; padding:15px; border-radius:10px;">
+🎓 <b>Retención</b><br>
+Más estudiantes continúan<br><b>↑ 10%</b>
+</div>
+
+<div style="background:#e8f5e9; padding:15px; border-radius:10px;">
+📊 <b>Gestión</b><br>
+Decisiones basadas en datos<br><b>↓ 30% tiempo</b>
+</div>
+
+<div style="background:#fff3e0; padding:15px; border-radius:10px;">
+🏫 <b>Imagen</b><br>
+Mejor reputación institucional
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+🚀 Implementar modelo predictivo de Machine Learning
+</div>
+
+</div>
+
+<script>
+
+// DATA
+const dataBase = {
+    "all": {labels:["2022-1","2022-2","2023-1","2023-2"], tendencia:[25.1,26.3,27.5,28.2], kpi:28.2, modelo:[15,35,50]},
+    "2022": {labels:["2022-1","2022-2"], tendencia:[25.1,26.3], kpi:26.3, modelo:[20,40,40]},
+    "2023": {labels:["2023-1","2023-2"], tendencia:[27.5,28.2], kpi:28.2, modelo:[15,35,50]}
+};
+
+// CHARTS
+let lineChart = new Chart(document.getElementById("lineChart"), {
+    type:"line",
+    data:{
+        labels:dataBase.all.labels,
+        datasets:[{
+            label:"% Deserción", // 🔥 AQUÍ ESTÁ LA SOLUCIÓN
+            data:dataBase.all.tendencia,
+            borderColor:"#e53935",
+            backgroundColor:"rgba(229,57,53,0.2)",
+            fill:true
+        }]
+    }
+});
+
+let barChart = new Chart(document.getElementById("barChart"), {
+    type:"bar",
+    data:{
+        labels:["Asistencia","Rendimiento","Pagos","Participación"],
+        datasets:[{
+            label:"Impacto en la deserción (%)", // 🔥 SOLUCIÓN
+            data:[32,28,17,11],
+            backgroundColor:"#42a5f5"
+        }]
+    },
+    options:{
+        plugins:{
+            legend:{
+                display:true
+            }
+        }
+    }
+});
+
+let donutChart = new Chart(document.getElementById("donutChart"), {
+    type:"doughnut",
+    data:{labels:["Bajo","Medio","Alto"], datasets:[{data:dataBase.all.modelo}]}
+});
+
+// KPI animado
+function animarKPI(valorFinal){
+    let kpi = document.querySelector(".kpi");
+    let valor = 0;
+    let intervalo = setInterval(()=>{
+        valor += 0.5;
+        if(valor >= valorFinal){
+            valor = valorFinal;
+            clearInterval(intervalo);
+        }
+        kpi.innerText = valor.toFixed(1) + "%";
+    },20);
+}
+
+// FILTRO
+document.getElementById("filtroAnio").addEventListener("change", function(){
+    let datos = dataBase[this.value];
+
+    lineChart.data.labels = datos.labels;
+    lineChart.data.datasets[0].data = datos.tendencia;
+    lineChart.update();
+
+    donutChart.data.datasets[0].data = datos.modelo;
+    donutChart.update();
+
+    animarKPI(datos.kpi);
+});
+
+// INIT
+animarKPI(dataBase.all.kpi);
+
+
+
+document.getElementById("filtroAnio").addEventListener("change", function(){
+
+    let anio = this.value;
+    let datos = dataBase[anio] || dataBase["all"]; // 🔥 evita undefined
+
+    // actualizar línea
+    lineChart.data.labels = datos.labels || [];
+    lineChart.data.datasets[0].data = datos.tendencia || [];
+    lineChart.update();
+
+    // actualizar donut
+    donutChart.data.datasets[0].data = datos.modelo || [];
+    donutChart.update();
+
+    // KPI seguro
+    animarKPI(datos.kpi || 0);
+
+});
+
+</script>
+
 </body>
 </html>
